@@ -1,0 +1,507 @@
+<title>Aridez e Praças de Londrina</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: cabeçalho enxuto → números-chave → mapa com painel lateral → tabelas de leitura → método e fontes.
+   Paleta: neutros com viés de terra roxa (o solo vermelho do norte do Paraná); laranja só para aridez. */
+:root{
+  --bg:#f3f1f0; --surface:#ffffff; --ink:#1f1a19; --muted:#675e5b; --line:#dcd6d3; --soft:#ebe7e5;
+  --accent:#8a3324; --accent-ink:#ffffff;
+  --praca:#0f7a2a; --adot:#257de0; --ofert:#e24d8b; --cmtu:#7a7a7a;
+  --s-ar:#e76624; --s-ca:#00a888; --s-vi:#257de0;
+  --ar0:#fff1e6; --ar1:#fdd0a2; --ar2:#fdae6b; --ar3:#f16913; --ar4:#d94801; --ar5:#8c2d04;
+  --mapbg:#faf9f8; --regline:#2b2523; --deserto:#111111;
+  --f-display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --r:6px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141110; --surface:#1d1918; --ink:#efe9e6; --muted:#a89e9a; --line:#3a3330; --soft:#262120;
+  --accent:#e2876f; --accent-ink:#1a0f0c;
+  --praca:#3fae5a; --adot:#338ced; --ofert:#e8659a; --cmtu:#9a9a9a;
+  --s-ar:#e76624; --s-ca:#00a888; --s-vi:#338ced;
+  --mapbg:#191514; --regline:#d8cfcb; --deserto:#f4efec; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141110; --surface:#1d1918; --ink:#efe9e6; --muted:#a89e9a; --line:#3a3330; --soft:#262120;
+  --accent:#e2876f; --accent-ink:#1a0f0c;
+  --praca:#3fae5a; --adot:#338ced; --ofert:#e8659a; --cmtu:#9a9a9a;
+  --s-ar:#e76624; --s-ca:#00a888; --s-vi:#338ced;
+  --mapbg:#191514; --regline:#d8cfcb; --deserto:#f4efec; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto;padding-block:28px 64px;display:grid;gap:44px}
+h1,h2,h3{font-family:var(--f-display);font-stretch:112%;margin:0;text-wrap:balance;line-height:1.1}
+h1{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:800;letter-spacing:-.01em}
+h2{font-size:1.55rem;font-weight:750}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0;max-width:68ch}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,tr:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font:600 .74rem/1 var(--f-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+section{display:grid;gap:16px;min-width:0}
+.sechead{display:grid;gap:6px}
+
+/* cabeçalho */
+header{display:grid;gap:14px}
+header .lead{font-size:1.12rem;color:var(--muted);max-width:72ch}
+.coord{font:400 .8rem var(--f-mono);color:var(--muted)}
+
+/* números-chave */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.kpi{padding:16px 18px 18px 0;display:grid;gap:4px;align-content:start}
+.kpi+.kpi{padding-left:18px;border-left:1px solid var(--line)}
+.kpi b{font:800 2.3rem/1 var(--f-display);font-stretch:100%;font-variant-numeric:tabular-nums}
+.kpi b small{font-size:1rem;font-weight:600;color:var(--muted)}
+.kpi span{font-size:.92rem;color:var(--muted);line-height:1.35}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(3){padding-left:0;border-left:0}.kpi:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* mapa */
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+@media (max-width:980px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+.mapbox{background:var(--mapbg);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;position:relative;min-width:0}
+.mapbar{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-bottom:1px solid var(--line);background:var(--surface);align-items:center}
+.chip{font:600 .82rem var(--f-body);display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);padding:5px 10px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="false"]{color:var(--muted);background:transparent;opacity:.75}
+.chip i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.zoom{margin-left:auto;display:flex;gap:4px}
+.zoom button{width:32px;height:30px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:5px;font:700 1rem var(--f-mono);cursor:pointer}
+svg#mapa{display:block;width:100%;height:auto;aspect-ratio:16200/19200;max-height:82vh;touch-action:none;cursor:grab}
+svg#mapa.drag{cursor:grabbing}
+.cell{stroke:var(--mapbg);stroke-width:14}
+.cell:hover,.cell.sel{stroke:var(--ink);stroke-width:40}
+.praca{fill:var(--praca);stroke:var(--praca);stroke-width:4;fill-opacity:.88}
+.praca:hover,.praca.sel{stroke:var(--ink);stroke-width:26}
+.reg{fill:none;stroke:var(--regline);stroke-width:26;stroke-linejoin:round;opacity:.75;pointer-events:none}
+.reglab{font:700 330px var(--f-display);fill:var(--ink);paint-order:stroke;stroke:var(--mapbg);stroke-width:70px;pointer-events:none;text-anchor:middle}
+.des{fill:url(#hatch);stroke:var(--deserto);stroke-width:46;pointer-events:none}
+.adp{stroke:var(--mapbg);stroke-width:22;cursor:pointer}
+.adp.venc{fill:none!important;stroke-width:40}
+.topm circle{fill:var(--ink);stroke:var(--mapbg);stroke-width:40}
+.topm text{font:700 230px var(--f-mono);fill:var(--mapbg);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.topm{cursor:pointer}
+.topm.sel circle{fill:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 12px;border-top:1px solid var(--line);background:var(--surface);font-size:.84rem;color:var(--muted);align-items:center}
+.ramp{display:inline-grid;grid-auto-flow:column;grid-auto-columns:22px;height:10px;border-radius:2px;overflow:hidden;vertical-align:middle;margin-inline:6px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.82rem;line-height:1.35;padding:7px 9px;border-radius:5px;max-width:260px;z-index:3}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:12px;min-width:0}
+@media (min-width:981px){.panel{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px)}}
+.panel dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:.92rem}
+.panel dt{color:var(--muted)}
+.panel dd{margin:0;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
+.panel .hint{font-size:.9rem;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 .78rem var(--f-body);padding:2px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%}
+.arbar{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--ar0),var(--ar1),var(--ar2),var(--ar3),var(--ar4),var(--ar5));position:relative;margin-top:4px}
+.arbar span{position:absolute;top:-4px;width:3px;height:16px;background:var(--ink);border-radius:1px}
+
+/* tabelas */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:760px}
+th{font:600 .72rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--soft)}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--f-mono);font-size:.84rem}
+tbody tr.click{cursor:pointer}
+tbody tr.click:hover,tbody tr.sel{background:var(--soft)}
+.rk{font:700 .9rem var(--f-mono);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg)}
+.esc{font:600 .74rem var(--f-mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.score{display:grid;gap:4px;min-width:150px}
+.score .bar{display:flex;gap:2px;height:10px}
+.score .bar span{border-radius:2px}
+.score .v{font:700 .9rem var(--f-mono)}
+.sleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.84rem;color:var(--muted)}
+.sleg i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.hbar{display:flex;align-items:center;gap:8px}
+.hbar span{height:9px;border-radius:2px;background:var(--ar4)}
+
+/* casos */
+.casos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.casos{grid-template-columns:minmax(0,1fr)}}
+.caso{border-top:3px solid var(--accent);padding-top:14px;display:grid;gap:8px;align-content:start}
+.caso .esc{color:var(--accent)}
+.caso p{font-size:.95rem}
+.caso button{justify-self:start;font:600 .85rem var(--f-body);background:none;border:1px solid var(--line);color:var(--ink);border-radius:5px;padding:5px 10px;cursor:pointer}
+
+.prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.prog article{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:8px;align-content:start}
+.prog article.main{border-color:var(--accent);border-width:2px}
+.prog .st{font:600 .78rem var(--f-mono);text-transform:uppercase;letter-spacing:.05em}
+.prog ul{margin:0;padding-left:18px;font-size:.92rem;display:grid;gap:4px}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px}
+details summary{cursor:pointer;font-weight:700}
+details[open] summary{margin-bottom:10px}
+details ul{margin:0;padding-left:18px;display:grid;gap:6px;max-width:90ch}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:no-preference){svg#mapa g.view{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Mestrado PPU UEM/UEL · Paisagismo e iluminação no espaço público · Passo 2 do método</div>
+    <h1>Aridez e Praças de Londrina</h1>
+    <p class="lead">Onde a cidade é mais quente, menos verde e mais construída, quais praças existem, em que estado estão e quais já têm um parceiro do Programa Boa Praça. O cruzamento aponta candidatas para os 3 casos do mestrado.</p>
+    <div class="coord">Grade de 500 m · SIRGAS 2000 / UTM 22S (EPSG:31982) · dados do SIGLON e da CMTU-LD acessados em 26/11/2026</div>
+  </header>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section aria-labelledby="h-mapa">
+    <div class="sechead">
+      <h2 id="h-mapa">Mapa</h2>
+      <p class="muted">Passe o cursor ou toque numa célula, praça ou ponto de adoção. Arraste para mover; use a roda ou os botões para aproximar.</p>
+    </div>
+    <div class="mapgrid">
+      <div class="mapbox">
+        <div class="mapbar" id="toggles">
+          <button class="chip" aria-pressed="true" data-l="pracas"><i style="background:var(--praca)"></i>Praças e áreas verdes</button>
+          <button class="chip" aria-pressed="true" data-l="adocao"><i style="background:var(--adot);border-radius:50%"></i>Boa Praça e chamamento</button>
+          <button class="chip" aria-pressed="true" data-l="desertos"><i style="background:repeating-linear-gradient(45deg,var(--deserto) 0 2px,transparent 2px 4px);border:1px solid var(--deserto)"></i>Desertos áridos</button>
+          <button class="chip" aria-pressed="true" data-l="top"><i style="background:var(--ink);border-radius:50%"></i>Top 10</button>
+          <button class="chip" aria-pressed="true" data-l="regioes"><i style="border:2px solid var(--regline);background:transparent"></i>Regiões</button>
+          <div class="zoom"><button id="zin" aria-label="Aproximar">+</button><button id="zout" aria-label="Afastar">−</button><button id="zreset" aria-label="Ver tudo">⤢</button></div>
+        </div>
+        <svg id="mapa" role="img" aria-label="Mapa da grade de aridez de Londrina com praças, áreas em adoção e candidatas" viewBox="0 0 16200 19200">
+          <defs>
+            <pattern id="hatch" width="160" height="160" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="160" height="160" fill="none"></rect><line x1="0" y1="0" x2="0" y2="160" style="stroke:var(--deserto)" stroke-width="44"></line>
+            </pattern>
+          </defs>
+          <g class="view" id="view">
+            <g id="gCel"></g><g id="gReg"></g><g id="gPr"></g><g id="gDes"></g><g id="gAd"></g><g id="gRegLab"></g><g id="gTop"></g>
+          </g>
+        </svg>
+        <div class="legend">
+          <span>Aridez 0<span class="ramp" aria-hidden="true"><i style="background:var(--ar0)"></i><i style="background:var(--ar1)"></i><i style="background:var(--ar2)"></i><i style="background:var(--ar3)"></i><i style="background:var(--ar4)"></i><i style="background:var(--ar5)"></i></span>100</span>
+          <span><i class="dot" style="background:var(--adot)"></i>adotada</span>
+          <span><i class="dot" style="border:2px solid var(--adot)"></i>adotada, vigência vencida</span>
+          <span><i class="dot" style="background:var(--ofert);border-radius:2px;transform:rotate(45deg)"></i>ofertada</span>
+          <span><i class="dot" style="background:var(--cmtu)"></i>mantida pela CMTU-LD</span>
+        </div>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-casos">
+    <div class="sechead">
+      <div class="eyebrow">Sugestão para discutir</div>
+      <h2 id="h-casos">Três casos, uma escala cada</h2>
+    </div>
+    <div class="casos" id="casos"></div>
+  </section>
+
+  <section aria-labelledby="h-top">
+    <div class="sechead">
+      <h2 id="h-top">Top 10 candidatas</h2>
+      <p class="muted">Espaços com aridez ≥ 75 e área ≥ 200 m², ordenados pela pontuação. A 10ª vaga vai para a melhor da escala parque/fundo de vale, para haver ao menos uma por escala. Clique numa linha para vê-la no mapa.</p>
+      <div class="sleg"><span><i style="background:var(--s-ar)"></i>aridez (40%)</span><span><i style="background:var(--s-ca)"></i>carência no entorno (30%)</span><span><i style="background:var(--s-vi)"></i>viabilidade: adoção ou parceria (30%)</span></div>
+    </div>
+    <div class="tbl"><table id="tTop"></table></div>
+  </section>
+
+  <section aria-labelledby="h-des">
+    <div class="sechead">
+      <h2 id="h-des">Desertos áridos</h2>
+      <p class="muted">Células com aridez ≥ 85 sem nenhuma praça a 400 m (cerca de 5 minutos a pé, em linha reta). Nesses lugares o caminho é criar espaço público ou arborizar a rua, porque não há praça para requalificar. "Estrito" quer dizer que também não há área pública, fundo de vale ou parque nesse raio.</p>
+    </div>
+    <div class="tbl"><table id="tDes"></table></div>
+  </section>
+
+  <section aria-labelledby="h-reg">
+    <div class="sechead">
+      <h2 id="h-reg">Por região</h2>
+      <p class="muted">Regiões da Lei 13.718/2023. "Em adoção" conta os espaços de permanência (praças, áreas públicas, fundos de vale) ligados a um termo; a coluna Boa Praça conta todas as áreas adotadas do programa, incluindo canteiros e rotatórias.</p>
+    </div>
+    <div class="tbl"><table id="tReg"></table></div>
+  </section>
+
+  <section aria-labelledby="h-prog">
+    <div class="sechead">
+      <h2 id="h-prog">Adoção e parceria em Londrina</h2>
+      <p class="muted">Não existe um "Adote uma Praça" em Londrina. O programa equivalente é o Boa Praça, da CMTU-LD.</p>
+    </div>
+    <div class="prog">
+      <article class="main">
+        <div class="st" style="color:var(--accent)">Programa formal · ativo</div>
+        <h3>Programa Boa Praça</h3>
+        <ul>
+          <li>Base legal: Lei 10.966/2010 (art. 29) e Decreto 817/2017; credenciamento pelo Ato Executivo 288/2017-CMTU.</li>
+          <li>Executor: CMTU-LD. Adota-se praça, canteiro, jardim ou rotatória por Termo de Cooperação.</li>
+          <li>Vigência máxima de 2 anos, prorrogável (art. 17). Contrapartida: placa de identificação (art. 10).</li>
+          <li id="bpResumo"></li>
+        </ul>
+        <p style="font-size:.9rem"><a href="https://cmtu.londrina.pr.gov.br/index.php/boa-praca.html" target="_blank" rel="noopener">Página</a> · <a href="https://cmtu.londrina.pr.gov.br/images/conteudo/2023/Decreto_817_2017_Boa_Pra%C3%A7a.pdf" target="_blank" rel="noopener">Decreto 817/2017</a> · <a href="https://cmtu.londrina.pr.gov.br/index.php/boa-praca/8-assuntos/2112-termo-cooperacao-vigente-boa-praca.html" target="_blank" rel="noopener">Termos vigentes</a> · <a href="https://geo.londrina.pr.gov.br/portal/apps/webappviewer/index.html?id=27a12430f469471d933b9e7c78e98a9a" target="_blank" rel="noopener">Mapa no SIGLON</a></p>
+      </article>
+      <article>
+        <div class="st muted">Chamamento · 2025</div>
+        <h3>Chamamento CMTU 004/2025</h3>
+        <ul>
+          <li>Parques infantis inclusivos por Termo de Cooperação, com base no Decreto 817/2017.</li>
+          <li>Áreas ofertadas: Praça Nishinomiya (Av. Santos Dumont, Vila Operária), Aterro do Lago Igapó e a praça ao lado do CRAS Norte A, no Conj. José Giordano.</li>
+        </ul>
+        <p style="font-size:.9rem"><a href="https://cmtu.londrina.pr.gov.br/images/conteudo/2025/edc004-2025.pdf" target="_blank" rel="noopener">Edital</a></p>
+      </article>
+      <article>
+        <div class="st muted">Fora do cruzamento</div>
+        <h3>Comemora Londrina</h3>
+        <ul>
+          <li>Lei 13.494/2022 e Decreto 1.266/2022, conduzido pela CODEL.</li>
+          <li>Decoração temporária de áreas públicas em datas comemorativas. Não é adoção de praça.</li>
+        </ul>
+        <p style="font-size:.9rem"><a href="https://codel.londrina.pr.gov.br/images/CHAMAMENTO_P%C3%9ABLICO_EDITAL_02_2023_-_Para_Publica%C3%A7%C3%A3o_Site_da_Codel.pdf" target="_blank" rel="noopener">Edital 02/2023</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-met" class="two">
+    <details open>
+      <summary id="h-met">Como foi feito</summary>
+      <ul>
+        <li>A grade de aridez (459 células de 500 m; calor de superfície Landsat 8/9, falta de verde Sentinel-2 e fração construída ESA WorldCover) foi recriada em EPSG:31982.</li>
+        <li>Espaço público de permanência: camada <i>CMTU – Áreas verdes</i> do SIGLON, tipos praça, área pública e fundo de vale, mais as 6 Unidades de Conservação. Ficaram fora canteiros, rotatórias, vielas, lotes e equipamentos.</li>
+        <li>Para cada espaço: aridez da célula, área, região, árvores do Inventário Proverde 2017 dentro e a 50 m, câmeras municipais a 100 m e situação de adoção.</li>
+        <li>Pontuação = 40% aridez (normalizada de 75 ao máximo) + 30% carência (pouco espaço público num raio de 400 m) + 30% viabilidade (adotada 1,0; ofertada 0,7; vigência vencida 0,6; mantida pela CMTU 0,3; nenhuma 0).</li>
+        <li>Escala pela área: bolso &lt; 1.000 m²; bairro 1.000–10.000 m²; parque/fundo de vale &gt; 10.000 m².</li>
+      </ul>
+    </details>
+    <details open>
+      <summary>Limitações e o que não foi encontrado</summary>
+      <ul>
+        <li>Não há camada aberta de iluminação pública ou postes no SIGLON. As pastas candidatas exigem login.</li>
+        <li>O serviço do Boa Praça entrega só atributos, sem geometria. As áreas aparecem no centro do seu retângulo envolvente.</li>
+        <li>A candidata nº 2 (praça ao lado do CRAS Norte A) tem localização aproximada: é a área pública mais próxima do CRAS, a 100 m. Confirmar em campo.</li>
+        <li>O Proverde 2017 inventaria árvores de calçada. "0 árvores" quer dizer nenhuma inventariada, não praça sem árvore.</li>
+        <li>"Ofertada" no Boa Praça foi lido como "listada pela CMTU, sem adotante". "Vigência vencida" compara a data do cadastro com 26/11/2026, e termos prorrogados podem não estar atualizados.</li>
+        <li>Distâncias em linha reta até a borda da praça, não pela rede de ruas.</li>
+        <li>A grade não foi recortada: 458 das 459 células estão no limite municipal IAT 2026 e 454 no perímetro urbano da sede.</li>
+      </ul>
+    </details>
+  </section>
+
+  <footer>
+    Fontes: índice de aridez (elaboração própria); SIGLON / Prefeitura de Londrina, <span class="mono">geo.londrina.pr.gov.br/server/rest/services</span> (CMTU Áreas verdes, CMTU Boa Praça, Unidades de Conservação, Divisão Territorial Lei 13.718, Inventário Arbóreo Proverde 2017, Câmeras SMDS); CMTU-LD (Boa Praça, Decreto 817/2017, termos de cooperação, Chamamento 004/2025); CODEL. Acesso em 26/11/2026. Scripts e dados no repositório <span class="mono">viniciusngo/nucleacaopaisagistica</span>.
+  </footer>
+</div>
+
+<script>
+(function(){
+const NS="http://www.w3.org/2000/svg";
+const $=s=>document.querySelector(s);
+const fmt=(v,d=0)=>v==null||Number.isNaN(v)?"—":Number(v).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const RAMP=["--ar0","--ar1","--ar2","--ar3","--ar4","--ar5"];
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function arColor(a){ // escala contínua por interpolação entre os 6 passos da rampa
+  const cols=RAMP.map(css).map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));
+  const t=Math.max(0,Math.min(1,a/100))*(cols.length-1), i=Math.min(cols.length-2,Math.floor(t)), f=t-i;
+  const c=cols[i].map((v,k)=>Math.round(v+(cols[i+1][k]-v)*f));
+  return `rgb(${c[0]},${c[1]},${c[2]})`;
+}
+const SIT={"adotada":{c:"--adot",l:"adotada"},"adotada (vigência vencida no cadastro)":{c:"--adot",l:"adotada, vigência vencida",v:1},
+  "ofertada":{c:"--ofert",l:"ofertada"},"manutenção CMTU-LD":{c:"--cmtu",l:"mantida pela CMTU-LD"}};
+const pill=s=>{const k=SIT[s];if(!k)return '<span class="pill">sem adoção</span>';
+  return `<span class="pill"><i style="${k.v?`border:2px solid var(${k.c})`:`background:var(${k.c})`}"></i>${k.l}</span>`};
+
+let D, H, sel=null;
+fetch("dados.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{D=d;H=d.ext[3];init()})
+  .catch(e=>{$("#panel").innerHTML=`<p>Não foi possível carregar os dados do mapa (${esc(e.message)}). Recarregue a página.</p>`});
+
+const Y=y=>H-y;
+const path=g=>g.map(r=>"M"+r.map(p=>p[0]+","+Y(p[1])).join("L")+"Z").join("");
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e}
+
+function init(){
+  kpis(); drawMap(); tables(); casos(); panelDefault();
+  $("#bpResumo").textContent=`No SIGLON: ${D.boapraca["adotada"]} áreas adotadas com termo vigente, ${D.boapraca["adotada (vigência vencida no cadastro)"]} com vigência vencida, ${D.boapraca["manutenção CMTU-LD"]} mantidas pela CMTU-LD e ${D.boapraca["ofertada"]-3} sem adotante. A maioria são canteiros e rotatórias em eixos comerciais.`;
+}
+
+function kpis(){
+  const m=D.meta, ad=(m.adocao["adotada"]||0)+(m.adocao["adotada (vigência vencida no cadastro)"]||0);
+  const it=[
+    [fmt(D.celulas.filter(c=>c.a>=85).length),`de ${m.n_celulas} células com aridez ≥ 85, as manchas mais áridas`],
+    [fmt(m.desertos_so_pracas),`desertos áridos sem praça a 400 m (${m.desertos} sem nenhum espaço público)`],
+    [`${ad}<small> de ${fmt(m.n_espacos)}</small>`,`praças, áreas públicas e fundos de vale em adoção`],
+    [fmt(m.n_candidatas),`candidatas com aridez ≥ 75, de praça de bolso a fundo de vale`]];
+  $("#kpis").innerHTML=it.map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
+}
+
+function drawMap(){
+  const gc=$("#gCel"), L=500;
+  D.celulas.forEach(c=>{
+    const r=el("rect",{x:c.x-L/2,y:Y(c.y)-L/2,width:L,height:L,class:"cell",fill:arColor(c.a)},gc);
+    r._d=c; r.dataset.k="cel"; c._el=r;
+  });
+  const gd=$("#gDes");
+  D.celulas.filter(c=>c.d).forEach(c=>el("rect",{x:c.x-L/2,y:Y(c.y)-L/2,width:L,height:L,class:"des"},gd));
+  const gr=$("#gReg"), gl=$("#gRegLab");
+  D.regioes.forEach(r=>{el("path",{d:path(r.g),class:"reg"},gr);const t=el("text",{x:r.lx,y:Y(r.ly),class:"reglab"},gl);t.textContent=r.n});
+  const gp=$("#gPr"); D._pr={};
+  D.pracas.forEach(p=>{const e=el("path",{d:path(p.g),class:"praca"},gp);e._d=p;e.dataset.k="pr";p._el=e;D._pr[p.id]=p});
+  const ga=$("#gAd");
+  D.adocao.forEach(a=>{
+    const k=SIT[a.s]||{c:"--cmtu"}; let e;
+    if(a.s==="ofertada"){e=el("rect",{x:a.x-95,y:Y(a.y)-95,width:190,height:190,transform:`rotate(45 ${a.x} ${Y(a.y)})`,class:"adp",style:`fill:var(${k.c})`},ga)}
+    else{e=el("circle",{cx:a.x,cy:Y(a.y),r:k.v?85:95,class:"adp"+(k.v?" venc":""),style:k.v?`stroke:var(${k.c})`:`fill:var(${k.c})`},ga)}
+    e._d=a; e.dataset.k="ad";
+  });
+  const gt=$("#gTop"), used=[];
+  D.top10.forEach((t,i)=>{
+    const p=D._pr[t.pid]; if(!p)return;
+    let x=p.px,y=Y(p.py);
+    while(used.some(([ux,uy])=>(x-ux)**2+(y-uy)**2<320**2))x+=300;
+    used.push([x,y]);
+    const g=el("g",{class:"topm",tabindex:"0",role:"button","aria-label":`Candidata ${i+1}: ${t.nome}`},gt);
+    el("circle",{cx:x,cy:y,r:190},g); const tx=el("text",{x,y},g); tx.textContent=i+1;
+    g._d=p; g.dataset.k="top"; g.dataset.i=i; t._el=g;
+    g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();pick("pr",p,i)}});
+  });
+  // interação
+  const svg=$("#mapa"), tip=$("#tip");
+  svg.addEventListener("pointermove",ev=>{
+    if(drag)return;
+    const t=ev.target, d=t._d||t.parentNode._d, k=t.dataset.k||t.parentNode.dataset?.k;
+    if(!d){tip.hidden=true;return}
+    tip.innerHTML=tipText(k,d); tip.hidden=false;
+    const b=svg.parentNode.getBoundingClientRect(); let x=ev.clientX-b.left+14, y=ev.clientY-b.top+14;
+    if(x+270>b.width)x=ev.clientX-b.left-270; tip.style.left=x+"px"; tip.style.top=y+"px";
+  });
+  svg.addEventListener("pointerleave",()=>tip.hidden=true);
+  svg.addEventListener("click",ev=>{
+    if(moved)return;
+    const t=ev.target, d=t._d||t.parentNode._d, k=t.dataset.k||t.parentNode.dataset?.k;
+    if(!d)return; pick(k==="top"?"pr":k,d,k==="top"?+t.parentNode.dataset.i:undefined);
+  });
+  $("#toggles").addEventListener("click",ev=>{
+    const b=ev.target.closest(".chip"); if(!b)return;
+    const on=b.getAttribute("aria-pressed")!=="true"; b.setAttribute("aria-pressed",on);
+    const map={pracas:["#gPr"],adocao:["#gAd"],desertos:["#gDes"],top:["#gTop"],regioes:["#gReg","#gRegLab"]};
+    map[b.dataset.l].forEach(s=>$(s).style.display=on?"":"none");
+  });
+  setupZoom();
+}
+
+function tipText(k,d){
+  if(k==="cel")return `<b>Aridez ${fmt(d.a,1)}</b><br>${esc(d.b||"—")} · ${esc(d.reg||"fora das regiões")}${d.d?"<br>deserto árido":""}`;
+  if(k==="ad")return `<b>${esc(d.n)}</b><br>${esc((SIT[d.s]||{}).l||d.s)}${d.adt?"<br>"+esc(d.adt):""}`;
+  return `<b>${esc(d.n)}</b><br>aridez ${fmt(d.a,1)} · ${fmt(d.ar)} m²${d.rk?`<br>rank ${d.rk}`:""}`;
+}
+
+function panelDefault(){
+  $("#panel").innerHTML=`<div class="eyebrow">Detalhe</div><h3>Escolha algo no mapa</h3>
+  <p class="hint">Uma célula mostra os componentes da aridez. Uma praça mostra área, árvores, câmeras, adoção e posição no ranking. Um ponto mostra o termo do Boa Praça.</p>
+  <dl><dt>Células</dt><dd>${D.meta.n_celulas}</dd><dt>Espaços públicos</dt><dd>${fmt(D.meta.n_espacos)}</dd><dt>Áreas Boa Praça</dt><dd>${D.adocao.length}</dd></dl>`;
+}
+
+function pick(k,d,i){
+  document.querySelectorAll(".sel").forEach(e=>e.classList.remove("sel"));
+  const P=$("#panel"); let h="";
+  if(k==="cel"){
+    d._el.classList.add("sel");
+    h=`<div class="eyebrow">Célula ${esc(d.id)} · 500 m</div><h3>${esc(d.b||"Sem bairro oficial")}</h3>
+    <div><b class="mono" style="font-size:1.6rem">${fmt(d.a,1)}</b> <span class="muted">índice de aridez</span><div class="arbar"><span style="left:calc(${d.a}% - 1px)"></span></div></div>
+    <dl><dt>Região</dt><dd>${esc(d.reg||"fora das regiões")}</dd><dt>Temperatura de superfície</dt><dd>${fmt(d.lst,1)} °C</dd>
+    <dt>NDVI</dt><dd>${fmt(d.ndvi,2)}</dd><dt>Fração construída</dt><dd>${fmt(d.fc*100)}%</dd><dt>Copa de árvores</dt><dd>${fmt(d.fa*100)}%</dd>
+    <dt>Espaço público na célula</dt><dd>${fmt(d.m2)} m²</dd><dt>Praça mais próxima</dt><dd>${d.dp===0?"dentro da célula":fmt(d.dp)+" m"}</dd>
+    <dt>Deserto árido</dt><dd>${d.d?(d.de?"sim, estrito":"sim"):"não"}</dd></dl>`;
+  } else if(k==="ad"){
+    h=`<div class="eyebrow">${esc(d.p||"Adoção")}</div><h3>${esc(d.n)}</h3>${pill(d.s)}
+    <dl><dt>Tipo</dt><dd>${esc(d.tp||"—")}</dd><dt>Adotante</dt><dd>${esc(d.adt||"—")}</dd><dt>Termo</dt><dd>${esc(d.t||"—")}</dd>
+    <dt>Vigência</dt><dd>${esc(d.v||"—")}</dd><dt>Localização</dt><dd>${esc(d.gm||"—")}</dd></dl>
+    ${d.pdf?`<a href="${esc(d.pdf)}" target="_blank" rel="noopener">Abrir o termo (PDF)</a>`:""}`;
+  } else {
+    d._el.classList.add("sel");
+    const t=D.top10.find(x=>x.pid===d.id); if(t&&t._el)t._el.classList.add("sel");
+    const row=document.querySelector(`#tTop tr[data-pid="${d.id}"]`); row&&row.classList.add("sel");
+    h=`<div class="eyebrow">${esc(d.c)}${d.e?" · "+esc(d.e):""}${d.rk?` · rank ${d.rk}`:""}</div><h3>${esc(d.n)}</h3>${pill(d.ad)}
+    <div><b class="mono" style="font-size:1.6rem">${fmt(d.a,1)}</b> <span class="muted">aridez da célula</span><div class="arbar"><span style="left:calc(${d.a||0}% - 1px)"></span></div></div>
+    <dl><dt>Área</dt><dd>${fmt(d.ar)} m²</dd><dt>Região</dt><dd>${esc(d.reg||"—")}</dd>
+    <dt>Árvores dentro / +50 m</dt><dd>${d.av} / ${d.av50}</dd><dt>Câmeras a 100 m</dt><dd>${d.cam}</dd>
+    ${d.adt?`<dt>Adotante</dt><dd>${esc(d.adt)}</dd>`:""}${d.t?`<dt>Termo</dt><dd>${esc(d.t)}</dd>`:""}
+    ${d.sc!=null?`<dt>Pontuação</dt><dd>${fmt(d.sc,1)}</dd>`:""}</dl>
+    ${d.pdf?`<a href="${esc(d.pdf)}" target="_blank" rel="noopener">Abrir o termo (PDF)</a>`:""}`;
+  }
+  P.innerHTML=h;
+}
+
+/* zoom e arrasto por viewBox */
+let vb=[0,0,16200,19200], drag=null, moved=false;
+function setVB(v){vb=v;$("#mapa").setAttribute("viewBox",v.map(Math.round).join(" "))}
+function zoomAt(f,cx,cy){
+  const w=Math.min(16200,Math.max(1200,vb[2]*f)), h=w*19200/16200;
+  cx??=vb[0]+vb[2]/2; cy??=vb[1]+vb[3]/2;
+  setVB([cx-(cx-vb[0])*w/vb[2], cy-(cy-vb[1])*h/vb[3], w, h]);
+}
+function toSvg(ev){const s=$("#mapa"),b=s.getBoundingClientRect();return[vb[0]+(ev.clientX-b.left)/b.width*vb[2],vb[1]+(ev.clientY-b.top)/b.height*vb[3]]}
+function setupZoom(){
+  const s=$("#mapa");
+  $("#zin").onclick=()=>zoomAt(.6); $("#zout").onclick=()=>zoomAt(1/.6); $("#zreset").onclick=()=>setVB([0,0,16200,19200]);
+  s.addEventListener("wheel",ev=>{ev.preventDefault();const [x,y]=toSvg(ev);zoomAt(ev.deltaY<0?.8:1.25,x,y)},{passive:false});
+  s.addEventListener("pointerdown",ev=>{drag={x:ev.clientX,y:ev.clientY,vb:[...vb]};moved=false});
+  window.addEventListener("pointermove",ev=>{
+    if(!drag)return; const b=s.getBoundingClientRect(), dx=ev.clientX-drag.x, dy=ev.clientY-drag.y;
+    if(Math.abs(dx)+Math.abs(dy)>4){moved=true;s.classList.add("drag");$("#tip").hidden=true}
+    if(moved)setVB([drag.vb[0]-dx/b.width*vb[2],drag.vb[1]-dy/b.height*vb[3],vb[2],vb[3]]);
+  });
+  window.addEventListener("pointerup",()=>{drag=null;s.classList.remove("drag");setTimeout(()=>moved=false,0)});
+}
+function focusOn(p){const w=4200,h=w*19200/16200;setVB([p.px-w/2,Y(p.py)-h/2,w,h]);$("#mapa").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"})}
+
+function scoreCell(t){
+  const a=40*t.aridez_n,c=30*t.carencia_n,v=30*t.viabilidade_n;
+  return `<div class="score"><span class="v">${fmt(t.pontuacao,1)}</span><div class="bar" title="aridez ${fmt(a,1)} + carência ${fmt(c,1)} + viabilidade ${fmt(v,1)}">
+  <span style="width:${a}%;background:var(--s-ar)"></span><span style="width:${c}%;background:var(--s-ca)"></span><span style="width:${v}%;background:var(--s-vi)"></span></div></div>`;
+}
+
+function tables(){
+  $("#tTop").innerHTML=`<thead><tr><th>#</th><th>Espaço</th><th>Escala</th><th class="n">Área m²</th><th class="n">Aridez</th><th>Região</th><th class="n">Árv. dentro/50 m</th><th class="n">Câm.</th><th>Adoção</th><th>Pontuação</th></tr></thead><tbody>`+
+  D.top10.map((t,i)=>`<tr class="click" tabindex="0" data-pid="${t.pid}" data-i="${i}"><td><span class="rk">${i+1}</span></td>
+    <td><b>${esc(t.nome)}</b><div class="muted" style="font-size:.84rem">${esc(t.categoria)}${t.rank!==i+1?` · rank geral ${t.rank}`:""}${t.pid==="AV-805"?" · localização aproximada":""}</div></td>
+    <td><span class="esc">${esc(t.escala)}</span></td><td class="n">${fmt(t.area_m2)}</td><td class="n">${fmt(t.aridez,1)}</td>
+    <td>${esc(t.regiao)}<div class="muted" style="font-size:.84rem">${esc(t.bairro_lei13718||"")}</div></td>
+    <td class="n">${t.arv_dentro} / ${t.arv_buffer50m}</td><td class="n">${t.cameras_100m}</td>
+    <td>${pill(t.adocao_situacao)}${t.adocao_adotante?`<div class="muted" style="font-size:.84rem">${esc(t.adocao_adotante)}${t.adocao_termo?", termo "+esc(t.adocao_termo):""}</div>`:""}</td>
+    <td>${scoreCell(t)}</td></tr>`).join("")+"</tbody>";
+  $("#tTop").addEventListener("click",ev=>{const r=ev.target.closest("tr[data-pid]");if(!r||ev.target.closest("a"))return;openTop(r)});
+  $("#tTop").addEventListener("keydown",ev=>{const r=ev.target.closest("tr[data-pid]");if(r&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();openTop(r)}});
+
+  $("#tDes").innerHTML=`<thead><tr><th>Célula</th><th class="n">Aridez</th><th>Bairro</th><th>Região</th><th class="n">Praça mais próxima</th><th class="n">Qualquer espaço público</th><th>Estrito</th></tr></thead><tbody>`+
+  D.desertos.map(d=>`<tr class="click" data-cel="${d.cel_id}" tabindex="0"><td class="mono">${d.cel_id}</td><td class="n">${fmt(d.aridez,1)}</td><td>${esc(d.bairro||"—")}</td><td>${esc(d.regiao||"—")}</td>
+    <td class="n">${fmt(d.dist_praca_m)} m</td><td class="n">${fmt(d.dist_espaco_publico_m)} m</td><td>${d.dist_espaco_publico_m>400?"<b>sim</b>":"—"}</td></tr>`).join("")+"</tbody>";
+  const openCel=r=>{const c=D.celulas.find(c=>c.id===r.dataset.cel);pick("cel",c);focusOn({px:c.x,py:c.y})};
+  $("#tDes").addEventListener("click",ev=>{const r=ev.target.closest("tr[data-cel]");r&&openCel(r)});
+  $("#tDes").addEventListener("keydown",ev=>{const r=ev.target.closest("tr[data-cel]");if(r&&ev.key==="Enter")openCel(r)});
+
+  const rr=D.regioesResumo;
+  $("#tReg").innerHTML=`<thead><tr><th>Região</th><th class="n">Células</th><th>Aridez média</th><th class="n">% células ≥ 85</th><th class="n">m² praça/célula</th><th class="n">Praças</th><th class="n">Espaços públicos</th><th class="n">Em adoção</th><th class="n">Boa Praça adotadas</th><th class="n">Desertos estritos</th></tr></thead><tbody>`+
+  rr.map(r=>`<tr><td><b>${esc(r.regiao)}</b></td><td class="n">${r.celulas}</td>
+    <td><div class="hbar"><span style="width:${r.aridez_media*1.2}px"></span><span class="mono" style="background:none;height:auto">${fmt(r.aridez_media,1)}</span></div></td>
+    <td class="n">${fmt(r.pct_cel_ge85,1)}</td><td class="n">${fmt(r.m2_praca_por_cel)}</td><td class="n">${fmt(r.n_pracas)}</td><td class="n">${fmt(r.n_espacos)}</td>
+    <td class="n">${fmt(r.n_em_adocao)}</td><td class="n">${fmt(r.boapraca_areas_adotadas)}</td><td class="n">${fmt(r.desertos_aridos)}</td></tr>`).join("")+"</tbody>";
+}
+function openTop(r){const p=D._pr[r.dataset.pid];pick("pr",p,+r.dataset.i);focusOn(p)}
+
+function casos(){
+  const C=[
+    {pid:"AV-1712",esc:"Bolso · com parceria",txt:"Praça triangular de 652 m² na célula mais árida do Centro (97,5). A Igreja Nova Aliança é a adotante pelo Termo 15/2024; o cadastro indica vigência vencida, a confirmar com a CMTU."},
+    {pid:null,esc:"Bairro · sem parceria, Norte",txt:"Praça sem nome de logradouro em Parigot de Souza 3, com 2.800 m² e aridez 95,6, numa região com muitas praças áridas e quase nenhuma adoção. Alternativa: a área do Chamamento 004/2025 junto ao CRAS Norte A, cuja localização é aproximada."},
+    {pid:null,esc:"Parque / fundo de vale",txt:"Praça da R. Firmino Lemes de Oliveira (Parque das Indústrias, 15,7 mil m², aridez 90,5). Alternativas: o fundo de vale da R. Eládio Yanes Peres (aridez 95,3) ou a Praça Nishinomiya (23 mil m²), ofertada no Chamamento 004/2025."}];
+  const byName=n=>D.pracas.find(p=>p.n===n);
+  C[1].p=byName("Praça – S/ Logradouro (Parigot De Souza 3)"); C[2].p=byName("Praça – Rua Firmino Lemes De Oliveira (Parque Das Industrias)"); C[0].p=D._pr[C[0].pid];
+  $("#casos").innerHTML=C.map((c,i)=>`<div class="caso"><div class="esc">${c.esc}</div><h3>${esc(c.p?.n||"")}</h3><p>${c.txt}</p>
+    ${c.p?`<button data-i="${i}">Ver no mapa</button>`:""}</div>`).join("");
+  $("#casos").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;const p=C[+b.dataset.i].p;pick("pr",p);focusOn(p)});
+}
+})();
+</script>
