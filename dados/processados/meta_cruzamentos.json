@@ -1,0 +1,24 @@
+{
+ "limites": {
+  "limite_municipal_iat2026": 458,
+  "perimetro_urbano_sede": 454
+ },
+ "n_celulas": 459,
+ "n_espacos": 878,
+ "n_candidatas": 220,
+ "desertos": 6,
+ "desertos_so_pracas": 16,
+ "adocao": {
+  "sem": 859,
+  "adotada": 8,
+  "ofertada": 6,
+  "adotada (vigência vencida no cadastro)": 4,
+  "manutenção CMTU-LD": 1
+ },
+ "categorias": {
+  "praça": 525,
+  "área pública (verde/livre)": 209,
+  "fundo de vale": 138,
+  "parque / unidade de conservação": 6
+ }
+}

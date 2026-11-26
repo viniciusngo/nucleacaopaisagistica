@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# rebaixável com scripts/02_baixar_camadas.py (26 MB)
+dados/brutos/arvores_proverde2017.geojson
