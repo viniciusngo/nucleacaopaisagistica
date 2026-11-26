@@ -17,6 +17,20 @@ def nn(v):
     return v
 
 
+def limpa(o):
+    """NaN/NaT/numpy -> tipos JSON válidos (NaN vira null)."""
+    import math
+    if isinstance(o, dict):
+        return {k: limpa(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [limpa(v) for v in o]
+    if hasattr(o, "item") and not isinstance(o, (str, bytes)):
+        o = o.item()
+    if isinstance(o, float) and (math.isnan(o) or math.isinf(o)):
+        return None
+    return o
+
+
 def main():
     grade = gpd.read_file(PR / "grade_aridez.gpkg")
     x0, y0 = grade.total_bounds[0] - 600, grade.total_bounds[1] - 600
@@ -96,7 +110,7 @@ def main():
         regioesResumo=rr.where(rr.notna(), None).to_dict("records"),
     )
     p = OUT / "dados.json"
-    p.write_text(json.dumps(dados, ensure_ascii=False, separators=(",", ":"), default=float))
+    p.write_text(json.dumps(limpa(dados), ensure_ascii=False, separators=(",", ":"), allow_nan=False))
     print(p, p.stat().st_size // 1024, "KB;", len(cel), "células,", len(pracas), "espaços,", len(adoc), "adoção,", len(regs), "regiões")
 
 
